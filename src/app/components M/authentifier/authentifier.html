@@ -1,0 +1,71 @@
+<div class="header">
+  <nav class="navbar navbar-expand-lg shadow-brown">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-brown">
+        <i class="bi bi-cup-hot-fill me-2"></i>
+        Echos du Jasmin
+      </a>
+
+      <ul class="navbar-nav ms-auto">
+         <li class="nav-item">
+          <a routerLink="/accueil" routerLinkActive="active" class="nav-link text-brown">Accueil</a>
+        </li>
+         <li class="nav-item">
+          <a routerLink="/cafes-list" routerLinkActive="active" class="nav-link text-brown">Liste des cafes</a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/propositions" routerLinkActive="active" class="nav-link text-brown">Propositions</a>
+        </li>
+
+
+        <li class="nav-item">
+          <a routerLink="/Apropos" routerLinkActive="active" class="nav-link text-brown">À propos</a>
+        </li>
+           <li class="nav-item">
+          <a routerLink="/authentifier" routerLinkActive="active" class="nav-link text-brown">s'authentifier</a>
+        </li>
+
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<!--partie authentifier-->
+
+<div class="form">
+  <div class="container mt-5">
+    <h2>S'authentifier</h2>
+
+    <form [formGroup]="formAuthentifier"
+          class="p-4 border rounded bg-light"
+          (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label for="username" class="form-label">Username :</label>
+        <input type="text"
+               id="username"
+               class="form-control"
+               formControlName="Username">
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password :</label>
+        <input type="password"
+               id="password"
+               class="form-control"
+               formControlName="motDePasse">
+      </div>
+
+    <button type="submit" class="btn btn-primary" >
+  Se connecter
+
+</button>
+ 
+
+
+
+    </form>
+  </div>
+</div>
+
+

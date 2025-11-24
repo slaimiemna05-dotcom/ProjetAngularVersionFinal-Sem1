@@ -1,0 +1,65 @@
+<h1>Réserver un café</h1>
+
+<form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+
+  <div class="mb-3">
+    <label>Nom</label>
+    <input type="text" formControlName="nom" class="form-control">
+    @if(isNomInvalid()) {
+    <div class="text-danger">
+      @if(nom?.errors?.['required']) { <small>Le nom est obligatoire</small> }
+      @if(nom?.errors?.['maxlength']) { <small>Max 10 caractères</small> }
+      @if(nom?.errors?.['pattern']) { <small>Doit commencer par une majuscule</small> }
+    </div>
+  }
+  </div>
+
+  <div class="mb-3">
+    <label>Prénom</label>
+    <input type="text" formControlName="prenom" class="form-control">
+    @if(isPrenomInvalid()) {
+  <div class="text-danger">
+    @if(prenom?.errors?.['required']) { <small>Le prénom est obligatoire</small> }
+    @if(prenom?.errors?.['maxlength']) { <small>Max 10 caractères</small> }
+    @if(prenom?.errors?.['pattern']) { <small>Doit commencer par une majuscule</small> }
+  </div>
+}
+
+  </div>
+
+  <div class="mb-3">
+    <label>Quand ?</label><br>
+    <label><input type="radio" formControlName="quand" value="Matin"> Matin</label>
+    <label><input type="radio" formControlName="quand" value="Soir"> Soir</label>
+    @if(isQuandInvalid()) {
+      <div class="text-danger"><small>Veuillez sélectionner un créneau</small></div>
+    }
+  </div>
+ 
+  <div class="mb-3">
+    <label>Vos remarques</label>
+
+    <button type="button" class="btn btn-success btn-sm ms-2" (click)="onAjouterRemarque()">
+      Ajouter vos remarques
+    </button>
+
+    <div class="mt-2">
+      <div formArrayName="preferences">
+      @for(pref of lesRemarques.controls; let i = $index; track i) {
+        remarque n {{ i + 1 }} <input 
+        
+          class="form-control mb-2"
+          placeholder="Remarque{{ i + 1 }}">
+      }
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-secondary btn-sm" (click)="onAfficherRemarques()">
+      Afficher dans console
+    </button>
+
+  </div>
+  <button type="submit" class="btn btn-primary">Réserver</button>
+  <button type="button" (click)="retourVersListe()" class="btn btn-primary">Précédent</button>
+</form>
+

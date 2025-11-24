@@ -1,0 +1,22 @@
+{
+  "admins": [
+    {
+      "username": "Emna Mehdi",
+      "password": "1234",
+      "photo": "src/assets/imgs/emnamehdi.jpg",
+      "id": "b409"
+    },
+    {
+      "username": "Emna Slaimi",
+      "password": "4321",
+      "photo": "src/assets/imgs/emnaslaimi.jpeg",
+      "id": "2fda"
+    },
+    {
+      "id": "118b",
+      "username": "Flen Flen",
+      "password": "5222",
+      "photo": "admin.jpg"
+    }
+  ]
+}

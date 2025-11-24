@@ -1,0 +1,57 @@
+<h1>Ajouter un administrateur</h1>
+
+<form [formGroup]="ajoutAdminForm" (ngSubmit)="onSubmit()">
+
+  
+  <div class="mb-3">
+    <label>Username</label>
+    <input type="text" formControlName="username" class="form-control" placeholder="Ex: Emna Slaimi">
+    
+    @if(isUsernameInvalid()) {
+      <div class="text-danger mt-1">
+        @if(username?.errors?.['required']) { <small>Le username est obligatoire</small> }
+        @if(username?.errors?.['pattern']) { <small>Deux mots avec majuscules initiales</small> }
+      </div>
+    }
+  </div>
+
+ 
+  <div class="mb-3">
+    <label>Password</label>
+    <input type="password" formControlName="password" class="form-control" placeholder="1234">
+    
+    @if(isPasswordInvalid()) {
+      <div class="text-danger mt-1">
+        @if(password?.errors?.['required']) { <small>Le mot de passe est obligatoire</small> }
+        @if(password?.errors?.['pattern']) { <small>Doit être uniquement des chiffres (max 4)</small> }
+      </div>
+    }
+  </div>
+
+ 
+  <div class="mb-3">
+    <label>Photo (URL ou chemin local)</label>
+    <input type="text" formControlName="photo" class="form-control" placeholder="src/assets/imgs/nom.jpg">
+
+    @if(isPhotoInvalid()) {
+      <div class="text-danger mt-1">
+        @if(photo?.errors?.['required']) { <small>La photo est obligatoire</small> }
+      </div>
+    }
+  </div>
+
+  
+  @if(photo?.valid) {
+    <div class="mb-3">
+      <p>Prévisualisation :</p>
+      <img [src]="photo?.value" alt="photo admin" style="max-width: 150px; max-height: 150px; border-radius: 8px;">
+    </div>
+  }
+
+
+  <button type="submit" class="btn btn-success me-2">Ajouter</button>
+  <button type="button" class="btn btn-secondary" (click)="retourProfil()">Annuler</button>
+
+
+</form>
+

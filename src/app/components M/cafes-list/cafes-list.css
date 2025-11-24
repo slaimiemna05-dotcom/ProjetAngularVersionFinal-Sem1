@@ -1,0 +1,56 @@
+
+.list-group-item {
+  border-radius: 12px;
+  margin-bottom: 8px;
+  transition: transform 0.2s ease;
+}
+.list-group-item:hover {
+  transform: scale(1.02);
+  background-color: #f8f9fa;
+}
+.card {
+  border-radius: 15px;
+}
+.btn-retour {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.btn-retour:hover {
+  transform: scale(1.1);
+  background-color: #495057
+
+}
+
+.active{
+  color:brown;
+  font-weight: bolder;
+}
+
+.nav {
+  background-color: #f6e7d7; /* beige clair */
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.nav-link {
+  color: #7b3f00 !important; /* marron doux */
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #b85c00 !important; /* marron doré au survol */
+  text-decoration: underline;
+}
+
+.active {
+  color: #5a2e0c !important; /* plus foncé quand actif */
+  border-bottom: 3px solid #5a2e0c;
+}
+h1{
+  color: #5a2e0c;
+}
+.header{
+  border:1px solid   #5a2e0c ;
+  border-radius: 12px;
+  box-shadow:0 6px 20px rgba(123, 63, 0.06) ;
+}
